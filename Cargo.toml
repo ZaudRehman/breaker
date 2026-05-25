@@ -1,0 +1,40 @@
+[package]
+name = "breaker"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75.0"
+authors = ["Zaud Rehman"]
+description = "Production-grade, runtime-agnostic circuit breaker for Rust"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ZaudRehman/breaker"
+documentation = "https://docs.rs/breaker"
+keywords = ["circuit-breaker", "resilience", "fault-tolerance", "async", "tower"]
+categories = ["asynchronous", "network-programming", "no-std"]
+readme = "README.md"
+exclude = [".github/", ".devcontainer/"]
+
+[features]
+default = ["std"]
+
+std = []
+tracing = ["dep:tracing"]
+tower = ["dep:tower", "dep:pin-project", "std"]
+tokio = ["dep:tokio", "std"]
+testing = ["std"]
+
+[dependencies]
+thiserror = { version = "1.0", default-features = false }
+spin = { version = "0.9", default-features = false }
+
+tracing = { version = "0.1", default-features = false, optional = true }
+tower = { version = "0.4", default-features = false, optional = true }
+pin-project = { version = "1.1", default-features = false, optional = true }
+tokio = { version = "1", features = ["time"], optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt", "time"] }
+criterion = { version = "0.5", features = ["async_tokio"] }
+
+[[bench]]
+name = "hot_path"
+harness = false
